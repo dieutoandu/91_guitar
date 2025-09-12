@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>91pu 吉他歌曲</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        h1 {
+            color: #333;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+            color: #333;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        .song a {
+            color: #0066cc;
+            text-decoration: none;
+        }
+        .song a:hover {
+            text-decoration: underline;
+        }
+        .singer-face {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+        .error {
+            color: red;
+            font-weight: bold;
+        }
+        .search-form {
+            margin-bottom: 20px;
+        }
+        .search-form input[type="text"] {
+            padding: 5px;
+            width: 200px;
+        }
+        .search-form button {
+            padding: 5px 10px;
+            background-color: #0066cc;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        .search-form button:hover {
+            background-color: #0055aa;
+        }
+    </style>
+</head>
+<body>
+    <h1>91pu 吉他歌曲</h1>
+    {% if song_list %}
+    <table>
+        <thead>
+            <tr>
+                <th>歌曲名稱</th>
+                <th>歌手</th>
+                <th>作詞</th>
+                <th>作曲</th>
+                <th>瀏覽次數</th>
+                
+            </tr>
+        </thead>
+        <tbody>
+            {% for song in song_list %}
+            <tr class="song">
+                <td>{{ song.0 }}</td>
+                <td><a href="{% url 'find_singer_song' song.1 %}">{{ song.1 }}</a></td>
+                <td>{{ song.2 }}</td>
+                <td>{{ song.3 }}</td>
+                <td>{{ song.4 }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p class="error">目前沒有可顯示的歌曲。</p>
+    {% endif %}
+    
+</body>
+</html>

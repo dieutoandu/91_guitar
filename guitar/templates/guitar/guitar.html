@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>91pu 吉他歌曲</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        h1 {
+            color: #333;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+            color: #333;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        .song a {
+            color: #0066cc;
+            text-decoration: none;
+        }
+        .song a:hover {
+            text-decoration: underline;
+        }
+        .singer-face {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+        .error {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>91pu 吉他歌曲</h1>
+    {% if guitar_list %}
+    <table>
+        <thead>
+            <tr>
+                <th>歌手頭像</th>
+                <th>歌曲名稱</th>
+                <th>歌手</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for song in guitar_list %}
+            <tr class="song">
+                <td><img src="{{ song.4 }}" alt="{{ song.2 }} 頭像" class="singer-face" onerror="this.src='https://via.placeholder.com/50'"></td>
+                <td><a href="{{ song.1 }}" target="_blank">{{song.0}}</a></td>
+                <td><a href="{% url 'find_singer_song' song.2 %}" target="_blank">{{song.2}}</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p class="error">目前沒有可顯示的歌曲。</p>
+    {% endif %}
+</body>
+</html>

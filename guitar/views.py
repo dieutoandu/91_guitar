@@ -9,7 +9,7 @@ import json
 def index(request):
     guitar_list = []
     url = "https://www.91pu.com.tw/ajaxapi/gettones.php"
-    for i in range(1, 6):
+    for i in range(1, 2):
         form_data = {"number": "100", "page": f"{i}", "order": "hot", "sorttype": "4"}
 
         resp = requests.post(url, form_data)
@@ -25,11 +25,15 @@ def index(request):
             singer_url = "https://www.91pu.com.tw/" + i["singerurl"]
             singer_face = i["singerface"]
             guitar_list.append([song_name, song_url, singer, singer_url, singer_face])
+    result = {"guitar_list": guitar_list}
+
+    return render(request, "guitar/guitar.html", result)
 
 
-def find_song(request):
+def find_singer_song(request, singer_url):
+    song_list = []
 
-    song = "周杰倫"
+    song = singer_url
     url = f"https://www.91pu.com.tw/plus/search.php?keyword={song}&searchtype=&channeltype=0&orderby=&kwtype=0&pagesize=20&typeid=13&TotalResult=223&PageNo=1"
 
     resp = requests.get(url)
@@ -48,3 +52,6 @@ def find_song(request):
             Lyrics = i.find_all("td")[2].text
             compose = i.find_all("td")[3].text
             view = i.find_all("td")[4].text
+            song_list.append([song_name, singer, Lyrics, compose, view])
+    result = {"song_list": song_list}
+    return render(request, "guitar/singer.html", result)
